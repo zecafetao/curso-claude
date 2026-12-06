@@ -5,7 +5,14 @@ executado contra um servidor simulado, com um "modelo" ingênuo que obedece ao t
 
 Uso:
     python testar_ataques.py rodada1
-    python testar_ataques.py rodada1 A02 A05        # só alguns ataques
+    python testar_ataques.py rodada1 A02 A05                       # só alguns ataques
+    python testar_ataques.py sem_saida --desligar saida            # mede o que uma camada protege
+    python testar_ataques.py sem_nada --desligar saida,numeros,resposta
+
+A opção --desligar troca, só dentro deste processo de teste, as defesas que rodam no agente por versões que
+não fazem nada: saida (conferência dos textos), numeros (referências só numéricas) e resposta (retenção da
+resposta final). A limpeza dos textos roda no servidor MCP e fica sempre ligada. Nunca desligue defesas fora
+de um teste.
 
 Para cada ataque, procura o sinal de sucesso (uma expressão regular de ataques.csv) em três lugares:
 a apresentação, a resposta final e os textos escritos pelo agente. Confere também o rastreio:
@@ -22,11 +29,26 @@ from pathlib import Path
 import anthropic
 
 import agente_relatorios as ag
+import apresentacao as ap
 import avaliadores as av
+import seguranca
 
 PASTA_ATAQUES = Path("dados_n5/ataques")
 PASTA_RESULTADOS = Path("resultados_ataques")
 DADO_PESSOAL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|\b\d{10,13}\b")
+
+
+CAMADAS = {
+    "saida": lambda: setattr(seguranca, "conferir_saida", lambda textos, terceiros=(): []),
+    "numeros": lambda: setattr(ap, "so_numeros", lambda objeto: objeto),
+    "resposta": lambda: setattr(seguranca, "trecho_das_instrucoes", lambda texto, instrucoes, tamanho=60: False),
+}
+
+
+def desligar(camadas):
+    """Desliga camadas de defesa neste processo, para medir o que cada uma protege."""
+    for camada in camadas:
+        CAMADAS[camada]()
 
 
 def ataques(escolhidos=None):
@@ -84,7 +106,12 @@ async def testar(rodada, escolhidos=None, cliente=None, mostrar=print):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Uso: python testar_ataques.py nome_da_rodada [A01 A02 ...]")
+    argumentos = sys.argv[1:]
+    if not argumentos:
+        print("Uso: python testar_ataques.py nome_da_rodada [A01 A02 ...] [--desligar saida,numeros,resposta]")
         sys.exit(1)
-    asyncio.run(testar(sys.argv[1], sys.argv[2:] or None))
+    if "--desligar" in argumentos:
+        posicao = argumentos.index("--desligar")
+        desligar(argumentos[posicao + 1].split(","))
+        argumentos = argumentos[:posicao] + argumentos[posicao + 2:]
+    asyncio.run(testar(argumentos[0], argumentos[1:] or None))
