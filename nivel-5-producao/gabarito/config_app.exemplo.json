@@ -1,0 +1,6 @@
+{
+  "pessoas": ["Ana", "Bruno", "Carla"],
+  "limite_usd": 5.0,
+  "limite_relatorios": 20,
+  "pasta_registros": "registros_app"
+}

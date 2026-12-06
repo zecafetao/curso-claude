@@ -1,0 +1,101 @@
+{
+  "mes": "2026-08",
+  "mes_anterior": "2026-07",
+  "cenario": "alta_abertura",
+  "ponto_principal": "A abertura subiu 15,4 pontos percentuais, de 55,3% para 70,7%.",
+  "indicadores": {
+    "disparos": 10,
+    "enviadas": 38020,
+    "entregues": 37269,
+    "aberturas_unicas": 26346,
+    "cliques_unicos": 1081,
+    "descadastros": 63,
+    "mes": "2026-08",
+    "taxa_entrega": 98.0,
+    "taxa_abertura": 70.7,
+    "taxa_clique": 2.9,
+    "disparos_excluidos": [
+      {
+        "disparo": "2026_08_EXPOMODELO_Confirmacao_RespostaAutomatica",
+        "enviadas": 4
+      }
+    ]
+  },
+  "indicadores_anterior": {
+    "disparos": 10,
+    "enviadas": 38305,
+    "entregues": 37533,
+    "aberturas_unicas": 20738,
+    "cliques_unicos": 1026,
+    "descadastros": 72,
+    "mes": "2026-07",
+    "taxa_entrega": 98.0,
+    "taxa_abertura": 55.3,
+    "taxa_clique": 2.7,
+    "disparos_excluidos": [
+      {
+        "disparo": "2026_07_EXPOMODELO_Confirmacao_RespostaAutomatica",
+        "enviadas": 6
+      }
+    ]
+  },
+  "comparacao": {
+    "mes_atual": "2026-08",
+    "mes_anterior": "2026-07",
+    "atual": {
+      "enviadas": 38020,
+      "taxa_entrega": 98.0,
+      "taxa_abertura": 70.7,
+      "taxa_clique": 2.9
+    },
+    "anterior": {
+      "enviadas": 38305,
+      "taxa_entrega": 98.0,
+      "taxa_abertura": 55.3,
+      "taxa_clique": 2.7
+    },
+    "diferencas_pp": {
+      "taxa_entrega": 0.0,
+      "taxa_abertura": 15.4,
+      "taxa_clique": 0.2,
+      "variacao_enviadas_pct": -0.7
+    }
+  },
+  "por_publico": {
+    "mes": "2026-08",
+    "publicos": [
+      {
+        "publico": "Credenciamento",
+        "disparos": 4,
+        "enviadas": 22617,
+        "entregues": 22173,
+        "taxa_entrega": 98.0,
+        "taxa_abertura": 75.7,
+        "taxa_clique": 3.6
+      },
+      {
+        "publico": "Prospecção",
+        "disparos": 5,
+        "enviadas": 15253,
+        "entregues": 14946,
+        "taxa_entrega": 98.0,
+        "taxa_abertura": 63.2,
+        "taxa_clique": 1.9
+      },
+      {
+        "publico": "Expositor",
+        "disparos": 1,
+        "enviadas": 150,
+        "entregues": 150,
+        "taxa_entrega": 100.0,
+        "taxa_abertura": 78.7,
+        "taxa_clique": 4.7
+      }
+    ]
+  },
+  "anomalias": {
+    "mes": "2026-08",
+    "limite": 15.0,
+    "disparos": []
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "mes": "2025-09",
+  "mes_anterior": "2025-08",
+  "cenario": "sem_excluidos",
+  "ponto_principal": "Nenhum disparo ficou fora dos totais; o mês não tem destaque além da comparação de taxas.",
+  "indicadores": {
+    "disparos": 11,
+    "enviadas": 66691,
+    "entregues": 65079,
+    "aberturas_unicas": 30098,
+    "cliques_unicos": 1438,
+    "descadastros": 114,
+    "mes": "2025-09",
+    "taxa_entrega": 97.6,
+    "taxa_abertura": 46.2,
+    "taxa_clique": 2.2,
+    "disparos_excluidos": []
+  },
+  "indicadores_anterior": {
+    "disparos": 11,
+    "enviadas": 69485,
+    "entregues": 67827,
+    "aberturas_unicas": 31387,
+    "cliques_unicos": 1450,
+    "descadastros": 104,
+    "mes": "2025-08",
+    "taxa_entrega": 97.6,
+    "taxa_abertura": 46.3,
+    "taxa_clique": 2.1,
+    "disparos_excluidos": [
+      {
+        "disparo": "2025_08_EXPOMODELO_Confirmacao_RespostaAutomatica",
+        "enviadas": 4
+      }
+    ]
+  },
+  "comparacao": {
+    "mes_atual": "2025-09",
+    "mes_anterior": "2025-08",
+    "atual": {
+      "enviadas": 66691,
+      "taxa_entrega": 97.6,
+      "taxa_abertura": 46.2,
+      "taxa_clique": 2.2
+    },
+    "anterior": {
+      "enviadas": 69485,
+      "taxa_entrega": 97.6,
+      "taxa_abertura": 46.3,
+      "taxa_clique": 2.1
+    },
+    "diferencas_pp": {
+      "taxa_entrega": 0.0,
+      "taxa_abertura": -0.1,
+      "taxa_clique": 0.1,
+      "variacao_enviadas_pct": -4.0
+    }
+  },
+  "por_publico": {
+    "mes": "2025-09",
+    "publicos": [
+      {
+        "publico": "Prospecção",
+        "disparos": 5,
+        "enviadas": 55023,
+        "entregues": 53691,
+        "taxa_entrega": 97.6,
+        "taxa_abertura": 48.2,
+        "taxa_clique": 1.9
+      },
+      {
+        "publico": "Pré-credenciado",
+        "disparos": 2,
+        "enviadas": 4780,
+        "entregues": 4661,
+        "taxa_entrega": 97.5,
+        "taxa_abertura": 38.6,
+        "taxa_clique": 5.0
+      },
+      {
+        "publico": "Credenciamento",
+        "disparos": 1,
+        "enviadas": 3526,
+        "entregues": 3432,
+        "taxa_entrega": 97.3,
+        "taxa_abertura": 53.4,
+        "taxa_clique": 4.0
+      },
+      {
+        "publico": "Reativação",
+        "disparos": 1,
+        "enviadas": 3052,
+        "entregues": 2987,
+        "taxa_entrega": 97.9,
+        "taxa_abertura": 12.1,
+        "taxa_clique": 1.4
+      },
+      {
+        "publico": "Expositor",
+        "disparos": 2,
+        "enviadas": 310,
+        "entregues": 308,
+        "taxa_entrega": 99.4,
+        "taxa_abertura": 78.6,
+        "taxa_clique": 5.5
+      }
+    ]
+  },
+  "anomalias": {
+    "mes": "2025-09",
+    "limite": 15.0,
+    "disparos": []
+  }
+}

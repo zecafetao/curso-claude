@@ -1,0 +1,96 @@
+{
+  "mes": "2025-02",
+  "mes_anterior": "2025-01",
+  "cenario": "queda_abertura",
+  "ponto_principal": "A abertura caiu 13,5 pontos percentuais, de 54,0% para 40,5%.",
+  "indicadores": {
+    "disparos": 7,
+    "enviadas": 28179,
+    "entregues": 27973,
+    "aberturas_unicas": 11342,
+    "cliques_unicos": 716,
+    "descadastros": 46,
+    "mes": "2025-02",
+    "taxa_entrega": 99.3,
+    "taxa_abertura": 40.5,
+    "taxa_clique": 2.6,
+    "disparos_excluidos": [
+      {
+        "disparo": "2025_02_EXPOMODELO_Confirmacao_RespostaAutomatica",
+        "enviadas": 7
+      }
+    ]
+  },
+  "indicadores_anterior": {
+    "disparos": 7,
+    "enviadas": 29640,
+    "entregues": 29379,
+    "aberturas_unicas": 15876,
+    "cliques_unicos": 712,
+    "descadastros": 45,
+    "mes": "2025-01",
+    "taxa_entrega": 99.1,
+    "taxa_abertura": 54.0,
+    "taxa_clique": 2.4,
+    "disparos_excluidos": []
+  },
+  "comparacao": {
+    "mes_atual": "2025-02",
+    "mes_anterior": "2025-01",
+    "atual": {
+      "enviadas": 28179,
+      "taxa_entrega": 99.3,
+      "taxa_abertura": 40.5,
+      "taxa_clique": 2.6
+    },
+    "anterior": {
+      "enviadas": 29640,
+      "taxa_entrega": 99.1,
+      "taxa_abertura": 54.0,
+      "taxa_clique": 2.4
+    },
+    "diferencas_pp": {
+      "taxa_entrega": 0.2,
+      "taxa_abertura": -13.5,
+      "taxa_clique": 0.2,
+      "variacao_enviadas_pct": -4.9
+    }
+  },
+  "por_publico": {
+    "mes": "2025-02",
+    "publicos": [
+      {
+        "publico": "Prospecção",
+        "disparos": 2,
+        "enviadas": 13982,
+        "entregues": 13881,
+        "taxa_entrega": 99.3,
+        "taxa_abertura": 34.8,
+        "taxa_clique": 2.5
+      },
+      {
+        "publico": "Credenciamento",
+        "disparos": 3,
+        "enviadas": 13911,
+        "entregues": 13807,
+        "taxa_entrega": 99.3,
+        "taxa_abertura": 46.1,
+        "taxa_clique": 2.6
+      },
+      {
+        "publico": "Expositor",
+        "disparos": 2,
+        "enviadas": 286,
+        "entregues": 285,
+        "taxa_entrega": 99.7,
+        "taxa_abertura": 52.6,
+        "taxa_clique": 3.9
+      }
+    ]
+  },
+  "anomalias": {
+    "mes": "2025-02",
+    "limite": 15.0,
+    "disparos": []
+  }
+}

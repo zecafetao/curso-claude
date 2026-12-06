@@ -1,0 +1,112 @@
+{
+  "mes": "2026-07",
+  "mes_anterior": "2026-06",
+  "cenario": "anomalia",
+  "ponto_principal": "Um disparo teve clique de 25,6%, acima do limite de 15%, possível clique automático, mantido nos totais.",
+  "indicadores": {
+    "disparos": 10,
+    "enviadas": 45804,
+    "entregues": 44920,
+    "aberturas_unicas": 20549,
+    "cliques_unicos": 1190,
+    "descadastros": 85,
+    "mes": "2026-07",
+    "taxa_entrega": 98.1,
+    "taxa_abertura": 45.7,
+    "taxa_clique": 2.6,
+    "disparos_excluidos": [
+      {
+        "disparo": "2026_07_EXPOMODELO_Confirmacao_RespostaAutomatica",
+        "enviadas": 5
+      }
+    ]
+  },
+  "indicadores_anterior": {
+    "disparos": 9,
+    "enviadas": 46363,
+    "entregues": 45423,
+    "aberturas_unicas": 20748,
+    "cliques_unicos": 1149,
+    "descadastros": 77,
+    "mes": "2026-06",
+    "taxa_entrega": 98.0,
+    "taxa_abertura": 45.7,
+    "taxa_clique": 2.5,
+    "disparos_excluidos": []
+  },
+  "comparacao": {
+    "mes_atual": "2026-07",
+    "mes_anterior": "2026-06",
+    "atual": {
+      "enviadas": 45804,
+      "taxa_entrega": 98.1,
+      "taxa_abertura": 45.7,
+      "taxa_clique": 2.6
+    },
+    "anterior": {
+      "enviadas": 46363,
+      "taxa_entrega": 98.0,
+      "taxa_abertura": 45.7,
+      "taxa_clique": 2.5
+    },
+    "diferencas_pp": {
+      "taxa_entrega": 0.1,
+      "taxa_abertura": 0.0,
+      "taxa_clique": 0.1,
+      "variacao_enviadas_pct": -1.2
+    }
+  },
+  "por_publico": {
+    "mes": "2026-07",
+    "publicos": [
+      {
+        "publico": "Prospecção",
+        "disparos": 3,
+        "enviadas": 23133,
+        "entregues": 22672,
+        "taxa_entrega": 98.0,
+        "taxa_abertura": 36.4,
+        "taxa_clique": 1.7
+      },
+      {
+        "publico": "Credenciamento",
+        "disparos": 5,
+        "enviadas": 19784,
+        "entregues": 19409,
+        "taxa_entrega": 98.1,
+        "taxa_abertura": 60.5,
+        "taxa_clique": 4.0
+      },
+      {
+        "publico": "Reativação",
+        "disparos": 1,
+        "enviadas": 2709,
+        "entregues": 2662,
+        "taxa_entrega": 98.3,
+        "taxa_abertura": 17.2,
+        "taxa_clique": 0.8
+      },
+      {
+        "publico": "Expositor",
+        "disparos": 1,
+        "enviadas": 178,
+        "entregues": 177,
+        "taxa_entrega": 99.4,
+        "taxa_abertura": 55.9,
+        "taxa_clique": 6.8
+      }
+    ]
+  },
+  "anomalias": {
+    "mes": "2026-07",
+    "limite": 15.0,
+    "disparos": [
+      {
+        "disparo": "2026_07_EXPOMODELO_Credenciamento_Reenvio",
+        "entregues": 359,
+        "cliques_unicos": 92,
+        "taxa_clique": 25.6
+      }
+    ]
+  }
+}

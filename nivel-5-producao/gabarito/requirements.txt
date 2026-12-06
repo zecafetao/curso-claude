@@ -1,0 +1,14 @@
+# Pacotes do Nível 5. Instale no ambiente virtual: pip install -r requirements.txt
+anthropic>=2.8
+mcp>=2.3
+pandas
+numpy
+openpyxl
+matplotlib
+python-pptx
+pytest
+streamlit>=1.67
+
+# Opcionais, só para quem usa a nuvem correspondente (módulo 5.4):
+# anthropic[bedrock]   Amazon Bedrock
+# anthropic[vertex]    Google Cloud Vertex AI

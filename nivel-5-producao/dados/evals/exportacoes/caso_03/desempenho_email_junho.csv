@@ -1,0 +1,10 @@
+disparo,data_envio,hora_envio,assunto,enviadas,entregues,aberturas_unicas,cliques_unicos,descadastros
+2026_06_EXPOMODELO_Credenciamento_ConviteDireto,2026-06-11,09:00,Sua credencial em um clique,3407,3322,1537,106,5
+2026_06_EXPOMODELO_Credenciamento_Lembrete,2026-06-11,09:00,Credenciamento gratuito aberto,3438,3361,1518,103,4
+2026_06_EXPOMODELO_Confirmacao_RespostaAutomatica,2026-06-12,,Recebemos a sua mensagem,8,8,5,0,0
+2026_06_EXPOMODELO_Credenciamento_UltimosDias,2026-06-12,10:00,Últimos dias de credenciamento gratuito,3398,3314,1570,109,8
+2026_06_EXPOMODELO_Prospeccao_ProgramacaoCompleta,2026-06-12,14:00,Marcas confirmadas nesta edição,4852,4729,1368,40,8
+2026_06_EXPOMODELO_PreCredenciado_ConvitePessoal,2026-06-14,10:00,Falta um passo para concluir o seu cadastro,1813,1770,620,68,2
+2026_06_EXPOMODELO_PreCredenciado_FaltaPouco,2026-06-22,14:00,Falta um passo para concluir o seu cadastro,1843,1803,657,74,5
+2026_06_EXPOMODELO_Prospeccao_RodadaDeNegocios,2026-06-24,14:00,Marcas confirmadas nesta edição,4933,4804,1327,44,6
+2026_06_EXPOMODELO_Prospeccao_NovidadesDaEdicao,2026-06-25,10:00,Conteúdo técnico gratuito para a sua equipe,5057,4928,1333,49,12
