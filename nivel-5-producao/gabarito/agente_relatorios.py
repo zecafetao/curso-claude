@@ -182,7 +182,12 @@ def ferramentas_locais(tipo, mes, mes_anterior, pasta_dados, pasta_saida, rastre
                   "disparos_por_abertura", "disparos_por_clique"] if tipo == "mensal" else
                  ["funil_feira", "entrega_whatsapp", "whatsapp_e_visitacao", "email_setembro", "email_outubro"])
         resultados = dict(zip(nomes, ap.referencias(tipo, mes, mes_anterior)))
-        return rv.revisar(cliente_revisor, resultados, achados, total=estado["total"])
+        try:
+            return rv.revisar(cliente_revisor, resultados, achados, total=estado["total"])
+        except Exception as erro:       # a revisão é um apoio: se falhar, o rascunho segue, com o aviso
+            rastreio.evento("alerta", motivo="revisão da interpretação indisponível", classe=type(erro).__name__)
+            return [{"achado": 0, "tipo": "revisao_indisponivel", "trecho": "",
+                     "explicacao": "A revisão da interpretação não rodou. Leia os achados com atenção redobrada."}]
 
     return [verificar_textos, montar_relatorio]
 

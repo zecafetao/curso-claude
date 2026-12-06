@@ -260,3 +260,17 @@ def test_pagina_confere_os_arquivos_antes_de_gerar():
     pagina.file_uploader(key="anterior").upload("setembro.csv", setembro, "text/csv").run()
     assert pagina.info[0].value == "Relatório de outubro de 2026, comparado com setembro de 2026."
     assert not pagina.button[0].disabled
+
+
+# ---------- execução agendada (projeto) ----------
+
+def test_execucao_agendada_avisa_quando_falta_exportacao(tmp_path):
+    import relatorio_agendado as ra
+    assert ra.mes_padrao(date(2026, 11, 2)) == "2026-10" and ra.mes_padrao(date(2027, 1, 2)) == "2026-12"
+    entrada = tmp_path / "entrada"
+    entrada.mkdir()
+    shutil.copy(DADOS / "desempenho_email_outubro.csv", entrada / "exportacao_qualquer.csv")
+    resultado = asyncio.run(ra.gerar(entrada, tmp_path / "saida", "2026-10"))
+    assert resultado == {"situacao": "sem_exportacao", "faltando": ["2026-09"]}
+    aviso = (tmp_path / "saida" / "2026-10" / "LEIA_ANTES.txt").read_text(encoding="utf-8")
+    assert "NÃO gerado" in aviso and "setembro de 2026" in aviso
