@@ -9,6 +9,7 @@ Este repositório guarda um curso de Claude em português do Brasil, escrito por
 - Entregas recorrentes: relatório mensal de e-mail, report pós-feira (e-mail, WhatsApp, credenciamento e visitação) e estudo de perfil de expositores com universo de empresas parecidas.
 - Tem lógica de programação, mas não programa em nenhuma linguagem. Python é ensinado na etapa Ponte.
 - Objetivo: primeiro ganhar produtividade no trabalho, depois construir produtos e soluções.
+- Plano Pro (informado em dezembro de 2026). Pela página de preços de dezembro de 2026, o Pro inclui Claude Code, Cowork e tarefas agendadas, Claude in Chrome, Claude para Microsoft 365, pesquisa aprofundada, Projects, memória, Skills, conectores e Claude Design. Não inclui créditos mensais de API (os níveis 3 a 5 exigem comprar créditos no Console), o Fable (cobrado em créditos de uso), o compartilhamento de Projects nem os controles de administração dos planos Team e Enterprise. Exemplos e exercícios devem funcionar no Pro ou trazer alternativa.
 
 ## Estilo
 
