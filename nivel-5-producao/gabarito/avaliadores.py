@@ -111,9 +111,10 @@ Avalie só esses critérios. Estilo e preferência de redação não contam."""
 CRITERIOS = ["ponto_principal", "fato_e_hipotese", "sem_projecao", "passos_conectados"]
 FORMATO_JUIZ = {"type": "json_schema", "schema": {
     "type": "object",
-    "properties": {c: {"type": "object", "properties": {"nota": {"type": "integer", "enum": [0, 1]},
-                                                         "justificativa": {"type": "string"}},
-                       "required": ["nota", "justificativa"], "additionalProperties": False} for c in CRITERIOS},
+    # A justificativa vem antes da nota: o modelo explica e depois decide.
+    "properties": {c: {"type": "object", "properties": {"justificativa": {"type": "string"},
+                                                         "nota": {"type": "integer", "enum": [0, 1]}},
+                       "required": ["justificativa", "nota"], "additionalProperties": False} for c in CRITERIOS},
     "required": CRITERIOS,
     "additionalProperties": False,
 }}
