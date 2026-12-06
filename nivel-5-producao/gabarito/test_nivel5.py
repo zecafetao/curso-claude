@@ -170,6 +170,27 @@ def test_rastreio_e_perfil_de_custo(tmp_path):
     assert abs(sum(resumo["participacao_no_custo"].values()) - 1) < 0.01
 
 
+def test_resumo_de_operacao(tmp_path):
+    import resumo_operacao as ro
+    r = rt.Rastreio(tmp_path / "r.jsonl", pessoa="Ana")
+    r.evento("inicio", modelo="claude-opus-5-5", instrucoes="abc")
+    r.evento("fim", situacao="concluido", custo_usd=0.2, segundos=40.0)
+    r2 = rt.Rastreio(tmp_path / "r.jsonl", pessoa="Bruno")
+    r2.evento("inicio", modelo="claude-sonnet-5-5", instrucoes="abc")
+    r2.evento("erro", classe="RateLimitError")
+    resumo = ro.resumo(ro.execucoes(rt.ler(tmp_path / "r.jsonl")))
+    assert resumo["situacoes"] == {"concluido": 1, "erro: RateLimitError": 1}
+    assert resumo["custo_por_relatorio_concluido_usd"] == 0.2 and resumo["taxa_de_conclusao"] == 0.5
+    assert resumo["por_modelo_e_versao"] == {"claude-opus-5-5 · abc": 1, "claude-sonnet-5-5 · abc": 1}
+
+
+def test_troca_de_modelo_pelo_ambiente(monkeypatch):
+    monkeypatch.setenv("MODELO_CLAUDE", "claude-sonnet-5-5")
+    assert pv.opcoes_do_provedor("anthropic") == {"modelo": "claude-sonnet-5-5", "usar_plano_b": True}
+    monkeypatch.setenv("MODELO_CLAUDE", "claude-haiku-5-5")
+    assert pv.opcoes_do_provedor("anthropic")["usar_plano_b"] is False
+
+
 def test_limites_por_pessoa(tmp_path):
     limites = lm.Limites(tmp_path / "uso.json", limite_usd=1.0, limite_relatorios=3, hoje=date(2026, 12, 6))
     assert limites.pode_rodar("Ana") == (True, 1.0)

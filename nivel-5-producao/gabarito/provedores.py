@@ -3,8 +3,9 @@
 Solução de referência do módulo 5.4. A criação dos clientes foi executada e testada; as chamadas por Bedrock,
 Vertex AI e Foundry não foram feitas, porque o ambiente de escrita não tinha contas nessas nuvens.
 
-O provedor sai da variável de ambiente PROVEDOR_CLAUDE (anthropic, bedrock, vertex ou foundry). Cada nuvem tem
-as próprias credenciais, que também vêm do ambiente, nunca do código:
+O provedor sai da variável de ambiente PROVEDOR_CLAUDE (anthropic, bedrock, vertex ou foundry), e o modelo pode
+ser trocado pela variável MODELO_CLAUDE, sem mudar o código: é assim que se migra de modelo e se volta atrás
+(módulo 5.4). Cada nuvem tem as próprias credenciais, que também vêm do ambiente, nunca do código:
 
     anthropic  ANTHROPIC_API_KEY
     bedrock    AWS_REGION e as credenciais da AWS (perfil, variáveis da AWS ou AWS_BEARER_TOKEN_BEDROCK)
@@ -53,6 +54,13 @@ def criar_cliente(provedor=None, assincrono=False):
 
 
 def opcoes_do_provedor(provedor=None):
-    """O modelo e se o plano B para recusas pode ser usado, para passar ao agente."""
-    configuracao = PROVEDORES[provedor or provedor_escolhido()]
-    return {"modelo": configuracao["modelo"], "usar_plano_b": configuracao["plano_b_para_recusas"]}
+    """O modelo e se o plano B para recusas pode ser usado, para passar ao agente.
+
+    MODELO_CLAUDE, quando definida, troca o modelo padrão do provedor. No Bedrock, use o nome com o prefixo
+    "anthropic.". O plano B fica desligado no Haiku 5.5, que não o tem.
+    """
+    provedor = provedor or provedor_escolhido()
+    configuracao = PROVEDORES[provedor]
+    modelo = os.environ.get("MODELO_CLAUDE") or configuracao["modelo"]
+    plano_b = configuracao["plano_b_para_recusas"] and "haiku" not in modelo
+    return {"modelo": modelo, "usar_plano_b": plano_b}

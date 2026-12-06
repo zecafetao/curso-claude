@@ -16,6 +16,7 @@ Uso:
 """
 
 import asyncio
+import hashlib
 import json
 import os
 import shutil
@@ -200,7 +201,8 @@ async def executar(cliente, tipo, pasta_dados, pasta_saida, mes="", mes_anterior
     total = cu.novo_total()
     estado = {"arquivos": None, "total": total}
     banco = preparar_banco(pasta_dados, pasta_saida / "_trabalho")
-    rastreio.evento("inicio", tipo_relatorio=tipo, mes=mes, modelo=modelo, esforco=esforco,
+    versao = hashlib.sha256(instrucoes(tipo, pasta_skills)[0]["text"].encode("utf-8")).hexdigest()[:10]
+    rastreio.evento("inicio", tipo_relatorio=tipo, mes=mes, modelo=modelo, esforco=esforco, instrucoes=versao,
                     revisor=cliente_revisor is not None, cache=usar_cache)
 
     parametros = StdioServerParameters(command=sys.executable, args=[str(PASTA_DO_CODIGO / "servidor_campanha.py")],
