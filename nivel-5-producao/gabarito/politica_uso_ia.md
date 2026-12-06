@@ -24,7 +24,7 @@ Vale para todas as pessoas da agência e para prestadores de serviço, em qualqu
 | --- | --- | --- | --- | --- |
 | Público | Notícias, dados do IBGE, sites de associações | Permitido | Permitido | Permitido |
 | Interno, sem dados pessoais | Briefings, layouts, scripts, guias de tom | Permitido | Permitido | Permitido |
-| De cliente, agregado | Indicadores de campanha, funil em contagens, exportações de desempenho por disparo | Não | Permitido | Permitido |
+| De cliente, sem dados pessoais | Indicadores de campanha, funil em contagens, exportações de desempenho por disparo, lista de empresas expositoras (exceto empresários individuais, que identificam o dono) | Não | Permitido | Permitido |
 | Pessoal comum | Nome, e-mail, telefone, cargo e empresa de contatos | Não | Só com aprovação do encarregado, para tarefa definida | Só o campo necessário, sem identificadores, como o cargo para classificação |
 | Pessoal sensível (LGPD, art. 5º, II) | Saúde, religião, opinião política, dado biométrico | Não | Não | Não |
 
