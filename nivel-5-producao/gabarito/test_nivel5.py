@@ -242,3 +242,21 @@ def test_servidor_mcp_tem_disparos_do_mes(banco_outubro):
     nomes, resultado = asyncio.run(conversar())
     assert "disparos_do_mes" in nomes and len(nomes) == 8
     assert resultado["resultado"]["maiores"][0]["taxa_clique"] == 20.1
+
+
+# ---------- página (5.6) ----------
+
+def test_pagina_confere_os_arquivos_antes_de_gerar():
+    from streamlit.testing.v1 import AppTest
+    outubro = (DADOS / "desempenho_email_outubro.csv").read_bytes()
+    setembro = (DADOS / "desempenho_email_setembro.csv").read_bytes()
+    pagina = AppTest.from_file("app_relatorios.py", default_timeout=60).run()
+    assert not pagina.exception and pagina.button[0].disabled
+    pagina.sidebar.selectbox[0].set_value("Ana").run()
+    pagina.file_uploader(key="atual").upload("setembro.csv", setembro, "text/csv").run()
+    pagina.file_uploader(key="anterior").upload("outubro.csv", outubro, "text/csv").run()
+    assert "Confira se trocou os arquivos" in pagina.error[0].value and pagina.button[0].disabled
+    pagina.file_uploader(key="atual").upload("outubro.csv", outubro, "text/csv").run()
+    pagina.file_uploader(key="anterior").upload("setembro.csv", setembro, "text/csv").run()
+    assert pagina.info[0].value == "Relatório de outubro de 2026, comparado com setembro de 2026."
+    assert not pagina.button[0].disabled
